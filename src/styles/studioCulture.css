@@ -1,0 +1,789 @@
+/* =========================================================
+   ZUNTRA 2026 — Studio & Culture Digital Open Book
+   Palette:
+     Primary white: #FFFFFF
+     Light lavender: #FAF7FE / #F3ECFC
+     Primary purple: #790DC2
+     Accent purple: #8B00D9
+     Dark navy: #17152D
+   ========================================================= */
+.sc-section-flow {
+  position: relative;
+  z-index: 16;
+  width: 100%;
+  background-color: #ffffff;
+  color: #17152d;
+}
+
+.sc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-brand-logo {
+  width: 30px;
+  height: auto;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 2px 6px rgba(23, 21, 45, 0.1));
+}
+
+.sc-brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #17152d;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   1. Studio & Culture Introduction Screen
+   ========================================================= */
+.sc-intro {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(96px, 14vh, 144px) clamp(24px, 6vw, 80px);
+  background-color: #ffffff;
+  overflow: clip;
+}
+
+.sc-intro-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(20px, 2.8vw, 32px) clamp(24px, 4vw, 48px);
+}
+
+.sc-intro-ambient {
+  position: absolute;
+  width: min(76vw, 820px);
+  height: min(60vh, 520px);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 0, 217, 0.08) 0%,
+    rgba(121, 13, 194, 0.03) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.sc-intro-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 920px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sc-intro-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(121, 13, 194, 0.22);
+  background: rgba(250, 247, 254, 0.9);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #790dc2;
+  margin-bottom: clamp(24px, 3.6vh, 36px);
+}
+
+.sc-intro-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.8vw, 10px);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #17152d;
+}
+
+.sc-intro-line {
+  display: block;
+}
+
+.sc-intro-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.9rem, 7.1vw, 6.1rem);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: #790dc2;
+}
+
+.sc-intro-desc {
+  margin-top: clamp(24px, 3.5vh, 38px);
+  max-width: 580px;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: rgba(23, 21, 45, 0.66);
+}
+
+/* =========================================================
+   2. Pinned Interactive Digital Book Experience (Dark Walnut Desk Stage)
+   ========================================================= */
+.sc-book-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #0c090a;
+}
+
+.sc-book-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(20px, 3vh, 30px) clamp(22px, 3.8vw, 52px) clamp(20px, 3vh, 28px);
+  background-color: #0c090a;
+  overflow: clip;
+}
+
+/* Full-bleed WebGL desk & 3D book filling the entire viewport */
+.sc-book-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.sc-book-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 44%,
+    rgba(8, 6, 8, 0.45) 78%,
+    rgba(6, 4, 7, 0.82) 100%
+  );
+}
+
+.sc-book-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.sc-book-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sc-book-header {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding-top: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.sc-book-header .sc-brand-wordmark {
+  color: #f8f5fc;
+}
+
+.sc-book-header .sc-brand-logo {
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+}
+
+.sc-book-header-subtitle {
+  max-width: 440px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: right;
+  color: rgba(248, 245, 252, 0.72);
+}
+
+.sc-closed-prompt {
+  position: absolute;
+  left: clamp(24px, 4vw, 56px);
+  top: clamp(92px, 15vh, 138px);
+  z-index: 4;
+  pointer-events: none;
+  max-width: 440px;
+}
+
+.sc-closed-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #f7f4fb;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.sc-closed-hint {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 251, 0.54);
+}
+
+.sc-book-table-shadow {
+  position: absolute;
+  width: min(88vw, 1160px);
+  height: min(64svh, 540px);
+  border-radius: 20px;
+  box-shadow:
+    0 52px 110px rgba(23, 21, 45, 0.16),
+    0 18px 40px rgba(121, 13, 194, 0.08);
+  pointer-events: none;
+  transform: translateY(10px) scale(0.985);
+}
+
+.sc-book-shell {
+  position: relative;
+  width: min(92vw, 1200px);
+  height: min(calc(100svh - 170px), 620px);
+  min-height: 410px;
+  border-radius: 14px;
+  background-color: #faf7fe;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(23, 21, 45, 0.08);
+}
+
+/* Subtle Stacked Paper-Thickness Edges on Left & Right Outer Margins */
+.sc-paper-edge {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 10px;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.sc-paper-edge--left {
+  left: -7px;
+  border-radius: 6px 0 0 6px;
+  background: repeating-linear-gradient(
+    to right,
+    #f1ecf7 0px,
+    #f1ecf7 1px,
+    #ffffff 1px,
+    #ffffff 2.5px
+  );
+  border: 1px solid rgba(23, 21, 45, 0.08);
+  border-right: none;
+}
+
+.sc-paper-edge--right {
+  right: -7px;
+  border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(
+    to left,
+    #f1ecf7 0px,
+    #f1ecf7 1px,
+    #ffffff 1px,
+    #ffffff 2.5px
+  );
+  border: 1px solid rgba(23, 21, 45, 0.08);
+  border-left: none;
+}
+
+/* Static Base Halves (Spread 01 Left + Spread 11 Right) */
+.sc-base-page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sc-base-page--left {
+  left: 0;
+  border-radius: 14px 0 0 14px;
+}
+
+.sc-base-page--right {
+  right: 0;
+  border-radius: 0 14px 14px 0;
+}
+
+/* Double-Sided Physical Turning Leaf Hinged at Center Spine */
+.sc-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sc-leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.sc-leaf-face--front {
+  border-radius: 0 14px 14px 0;
+}
+
+.sc-leaf-face--back {
+  transform: rotateY(180deg);
+  border-radius: 14px 0 0 14px;
+}
+
+.sc-leaf-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(23, 21, 45, 0.42),
+    rgba(121, 13, 194, 0.16) 45%,
+    rgba(23, 21, 45, 0.08)
+  );
+  pointer-events: none;
+}
+
+/* Visible Center Spine Binding Crease */
+.sc-spine-binding {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(23, 21, 45, 0.10) 42%,
+    rgba(23, 21, 45, 0.24) 50%,
+    rgba(23, 21, 45, 0.10) 58%,
+    transparent 100%
+  );
+}
+
+/* =========================================================
+   Book Page Interiors (Left Info Page & Right Photo Page)
+   ========================================================= */
+.sc-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sc-page--left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 3.2vw, 46px) clamp(26px, 3.4vw, 48px);
+  background: linear-gradient(155deg, #ffffff 0%, #faf7fe 68%, #f4eefc 100%);
+}
+
+.sc-page-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sc-page-category {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #790dc2;
+}
+
+.sc-page-folio {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  color: rgba(121, 13, 194, 0.52);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-page-center {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: auto 0;
+  padding: 12px 0;
+}
+
+.sc-page-rule {
+  width: 38px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #790dc2, #8b00d9);
+  margin-bottom: clamp(16px, 2.2vh, 24px);
+}
+
+.sc-page-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.85vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #17152d;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
+}
+
+.sc-page-description {
+  font-family: var(--font-body);
+  font-size: clamp(0.86rem, 1.06vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.66;
+  color: rgba(23, 21, 45, 0.72);
+  max-width: 440px;
+}
+
+.sc-page-supporting {
+  margin-top: clamp(14px, 2vh, 22px);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  font-weight: 500;
+  color: #790dc2;
+}
+
+.sc-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(121, 13, 194, 0.12);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(23, 21, 45, 0.42);
+}
+
+/* Right Page — One Single Full-Size Photograph */
+.sc-page--right {
+  padding: clamp(14px, 1.8vw, 22px);
+  background: linear-gradient(205deg, #ffffff 0%, #faf7fe 78%, #f2eafb 100%);
+}
+
+.sc-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ece6f4;
+  box-shadow: 0 12px 30px rgba(23, 21, 45, 0.12);
+}
+
+.sc-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-photo-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(121, 13, 194, 0.04) 0%,
+    transparent 45%,
+    rgba(23, 21, 45, 0.14) 100%
+  );
+  pointer-events: none;
+}
+
+/* Spine Gutter Shadows */
+.sc-gutter-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sc-gutter-shadow--right {
+  right: 0;
+  background: linear-gradient(to left, rgba(23, 21, 45, 0.11), transparent);
+}
+
+.sc-gutter-shadow--left {
+  left: 0;
+  background: linear-gradient(to right, rgba(23, 21, 45, 0.16), transparent);
+}
+
+/* =========================================================
+   Progress Indicator & Navigation (Adapted for Dark Desk Stage)
+   ========================================================= */
+.sc-book-footer {
+  position: relative;
+  z-index: 4;
+  grid-row: 3;
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 32px);
+}
+
+.sc-progress-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.sc-page-counter {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: rgba(247, 244, 251, 0.48);
+}
+
+.sc-page-counter strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sc-scroll-hint {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 251, 0.46);
+}
+
+.sc-progress-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.sc-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #9d3ee6, #d6a4ff);
+  transform-origin: left center;
+}
+
+.sc-book-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 13, 22, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f7f4fb;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.sc-nav-btn:hover:not(:disabled) {
+  background-color: rgba(121, 13, 194, 0.35);
+  border-color: #d6a4ff;
+  color: #ffffff;
+}
+
+.sc-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.sc-nav-btn:focus-visible {
+  outline: 2px solid #d6a4ff;
+  outline-offset: 2px;
+}
+
+/* Mobile fallback hidden on desktop */
+.sc-mobile-stage {
+  display: none;
+}
+
+/* =========================================================
+   3. Book Ending Note
+   ========================================================= */
+.sc-ending {
+  width: 100%;
+  min-height: 46svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(64px, 10vh, 108px) clamp(24px, 6vw, 64px);
+  background: linear-gradient(180deg, #faf7fe 0%, #ffffff 100%);
+}
+
+.sc-ending-inner {
+  max-width: 580px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sc-ending-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #790dc2;
+}
+
+.sc-ending-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.4;
+  color: #17152d;
+}
+
+/* =========================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================= */
+@media (max-width: 960px) {
+  .sc-page--left {
+    padding: 20px 22px;
+  }
+
+  .sc-page-heading {
+    font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  }
+
+  .sc-page-description {
+    font-size: 0.84rem;
+    line-height: 1.54;
+  }
+
+  .sc-scroll-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .sc-book-stage,
+  .sc-closed-prompt {
+    display: none;
+  }
+
+  .sc-book-header-meta {
+    display: none;
+  }
+
+  .sc-mobile-stage {
+    position: relative;
+    z-index: 4;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    perspective: 1200px;
+    padding: 8px 0;
+  }
+
+  .sc-mobile-spread {
+    width: min(94vw, 460px);
+    height: min(calc(100svh - 170px), 620px);
+    min-height: 410px;
+    display: grid;
+    grid-template-rows: minmax(0, 48%) minmax(0, 52%);
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #ffffff 0%, #faf7fe 100%);
+    border: 1px solid rgba(121, 13, 194, 0.14);
+    box-shadow:
+      0 26px 60px rgba(23, 21, 45, 0.14),
+      0 8px 22px rgba(121, 13, 194, 0.08);
+  }
+
+  .sc-mobile-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .sc-mobile-copy {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 20px;
+    overflow: hidden;
+  }
+
+  .sc-mobile-copy .sc-page-rule {
+    margin: 12px 0 12px;
+  }
+
+  .sc-mobile-copy .sc-page-heading {
+    font-size: clamp(1.4rem, 5.2vw, 1.85rem);
+    margin-bottom: 10px;
+  }
+
+  .sc-mobile-copy .sc-page-description {
+    font-size: 0.88rem;
+    line-height: 1.54;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

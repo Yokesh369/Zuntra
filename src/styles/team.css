@@ -1,0 +1,338 @@
+/* =========================================================
+   ZUNTRA — The People Behind the Possibilities
+   Strictly monochrome palette:
+     Background: #FFFFFF
+     Primary text: #111111
+     Secondary text: #555555
+     Borders & shadows: neutral gray/black (zero purple!)
+   ========================================================= */
+.team-section-wrapper {
+  position: relative;
+  z-index: 18;
+  width: 100%;
+  min-height: 100svh;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.team-sticky-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: start;
+  padding: clamp(72px, 10vh, 104px) clamp(20px, 4vw, 56px) clamp(28px, 4vh, 48px);
+  background-color: #ffffff;
+  overflow: clip;
+}
+
+/* Centered Monochrome Editorial Heading */
+.team-header {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.team-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #111111;
+}
+
+.team-heading-line {
+  display: block;
+}
+
+.team-heading-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.7vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.team-subtitle {
+  margin-top: clamp(14px, 2vh, 22px);
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.56;
+  color: #555555;
+}
+
+/* Semicircular Fan Stage */
+.team-arc-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(32px, 6vh, 64px);
+  perspective: 1400px;
+}
+
+/* Delicate ultra-subtle hairline hinting at the invisible semicircular arc */
+.team-arc-guide {
+  position: absolute;
+  top: clamp(132px, 20vh, 178px);
+  width: min(86vw, 1180px);
+  height: 360px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.06);
+  pointer-events: none;
+}
+
+.team-arc-origin {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.team-arc-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center 68%;
+  will-change: transform, opacity;
+}
+
+.team-wheel-controls {
+  position: absolute;
+  bottom: clamp(18px, 3vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.team-wheel-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.team-wheel-btn:hover {
+  background-color: #f4f4f6;
+  border-color: #111111;
+  transform: translateY(-1px);
+}
+
+.team-wheel-count {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  color: #555555;
+}
+
+/* Individual Monochrome Profile Card */
+.team-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 12px;
+  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: box-shadow 260ms ease, border-color 260ms ease;
+  user-select: none;
+}
+
+.team-card.is-hovered,
+.team-card:hover {
+  border-color: rgba(17, 17, 17, 0.28);
+  box-shadow:
+    0 32px 68px rgba(0, 0, 0, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.team-card-photo-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 3.85;
+  border-radius: 9px;
+  overflow: hidden;
+  background-color: #f2f2f2;
+}
+
+.team-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(100%) contrast(1.04);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), filter 320ms ease;
+}
+
+.team-card:hover .team-card-photo,
+.team-card.is-hovered .team-card-photo {
+  transform: scale(1.06);
+  filter: grayscale(100%) contrast(1.12);
+}
+
+/* Monochrome Editorial Portrait Placeholders (5 subtle neutral tonal steps) */
+.team-portrait-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  color: #111111;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-portrait-placeholder.is-tone-0 {
+  background: linear-gradient(180deg, #f3f3f3 0%, #e4e4e4 100%);
+}
+.team-portrait-placeholder.is-tone-1 {
+  background: linear-gradient(180deg, #ebebeb 0%, #dadada 100%);
+}
+.team-portrait-placeholder.is-tone-2 {
+  background: linear-gradient(180deg, #e5e5e5 0%, #d2d2d2 100%);
+}
+.team-portrait-placeholder.is-tone-3 {
+  background: linear-gradient(180deg, #f0f0f0 0%, #dfdfdf 100%);
+}
+.team-portrait-placeholder.is-tone-4 {
+  background: linear-gradient(180deg, #e8e8e8 0%, #d6d6d6 100%);
+}
+
+.team-card:hover .team-portrait-placeholder,
+.team-card.is-hovered .team-portrait-placeholder {
+  transform: scale(1.06);
+}
+
+.team-portrait-silhouette {
+  width: 92%;
+  height: auto;
+  display: block;
+}
+
+.team-portrait-num {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(17, 17, 17, 0.42);
+  font-variant-numeric: tabular-nums;
+}
+
+.team-card-meta {
+  padding: 10px 4px 2px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.team-card-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 0.88vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #111111;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-card-role {
+  font-family: var(--font-body);
+  font-size: clamp(0.64rem, 0.72vw, 0.72rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #555555;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile staggered view hidden on desktop/tablet */
+.team-mobile-header,
+.team-mobile-fan {
+  display: none;
+}
+
+/* =========================================================
+   Mobile Responsive Staggered Curved Layout (<= 760px)
+   ========================================================= */
+@media (max-width: 760px) {
+  .team-section-wrapper {
+    height: auto;
+    padding: 72px 20px 88px;
+  }
+
+  .team-sticky-viewport {
+    display: none;
+  }
+
+  .team-mobile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .team-mobile-fan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    max-width: 440px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .team-mobile-card.is-right {
+    margin-top: 28px;
+  }
+
+  .team-card-name {
+    font-size: 0.88rem;
+  }
+
+  .team-card-role {
+    font-size: 0.74rem;
+  }
+}

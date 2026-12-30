@@ -1,0 +1,313 @@
+/* =========================================================
+   Innovation Flow — Section 1 (75/25 Split Intro)
+   & Section 2 (5 Vertical Stacked Scroll Cards)
+   ========================================================= */
+.innovation-flow {
+  position: relative;
+  z-index: 14;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+/* =========================================================
+   SECTION 1 – Imagine. Explore. Innovate. (75% / 25% Split)
+   ========================================================= */
+.innovation-intro {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 53%) minmax(0, 47%);
+  align-items: center;
+  background-color: #ffffff;
+  overflow-x: clip;
+}
+
+.innovation-intro-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(80px, 12vh, 132px) clamp(28px, 6vw, 96px);
+}
+
+.innovation-intro-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--text-ink);
+  max-width: 980px;
+}
+
+.innovation-heading-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.innovation-heading-italic {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.innovation-intro-desc {
+  margin-top: clamp(22px, 3vh, 36px);
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.35vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  max-width: 600px;
+  will-change: transform, opacity;
+}
+
+.innovation-intro-right {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px clamp(14px, 1.8vw, 24px) clamp(24px, 4vh, 48px) 0;
+  perspective: 1200px;
+}
+
+.innovation-intro-visual {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, calc(100svh - 112px), 860px);
+  border-radius: clamp(18px, 2vw, 26px);
+  overflow: hidden;
+  background-color: #f3f3f6;
+  box-shadow:
+    0 34px 72px rgba(15, 23, 42, 0.14),
+    0 10px 24px rgba(15, 23, 42, 0.06);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.innovation-intro-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   SECTION 2 – Five Stacked Scroll Cards (Vertical Slide-Over)
+   ========================================================= */
+.innovation-stack-wrapper {
+  position: relative;
+  width: 100%;
+  height: 390svh;
+  background-color: #ffffff;
+}
+
+.innovation-stack-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(48px, 7vh, 72px) clamp(20px, 4vw, 56px);
+  background-color: #ffffff;
+  overflow: clip;
+}
+
+.innovation-stack-stage {
+  position: relative;
+  width: min(100%, 1160px);
+  height: min(68svh, 540px);
+  min-height: 390px;
+  perspective: 1600px;
+}
+
+/* Distinct wide editorial panel (not product-card style) */
+.innovation-stack-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 60%) minmax(0, 40%);
+  align-items: stretch;
+  border-radius: clamp(22px, 2.2vw, 30px);
+  background-color: #ffffff;
+  border: 1px solid rgba(13, 13, 15, 0.09);
+  box-shadow:
+    0 32px 76px rgba(15, 23, 42, 0.10),
+    0 8px 22px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  padding: clamp(18px, 2.2vw, 28px);
+  gap: clamp(24px, 3vw, 48px);
+  transform-origin: center top;
+  will-change: transform, opacity;
+  isolation: isolate;
+}
+
+.innovation-card-veil {
+  position: absolute;
+  inset: 0;
+  background-color: #0d0d0f;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Left Side – Content */
+.innovation-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(8px, 1.8vw, 28px) clamp(4px, 1.2vw, 24px);
+  min-width: 0;
+}
+
+.innovation-card-category {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.innovation-card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-ink);
+  margin-bottom: clamp(12px, 1.8vh, 18px);
+}
+
+.innovation-card-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.12vw, 1.06rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+.innovation-card-link {
+  margin-top: clamp(22px, 3vh, 34px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(13, 13, 15, 0.25);
+  padding-bottom: 3px;
+  transition: border-color 200ms ease;
+}
+
+.innovation-card-link:hover {
+  border-bottom-color: var(--text-ink);
+}
+
+.innovation-card-link:focus-visible {
+  outline: 2px solid var(--text-ink);
+  outline-offset: 4px;
+}
+
+.innovation-card-link-arrow {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.innovation-card-link:hover .innovation-card-link-arrow {
+  transform: translateX(4px);
+}
+
+/* Right Side – Image (~40% width) */
+.innovation-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: clamp(14px, 1.6vw, 20px);
+  overflow: hidden;
+  background-color: #f3f3f6;
+}
+
+.innovation-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   Responsive Design (Tablet & Mobile)
+   Mobile: image on top, text below
+   ========================================================= */
+@media (max-width: 900px) {
+  .innovation-intro {
+    grid-template-columns: 1fr;
+    padding: clamp(72px, 10vh, 104px) clamp(20px, 5vw, 40px);
+    gap: clamp(32px, 5vh, 48px);
+  }
+
+  .innovation-intro-left {
+    padding: 0;
+  }
+
+  .innovation-intro-right {
+    padding: 0;
+    justify-content: flex-start;
+  }
+
+  .innovation-intro-visual {
+    width: min(100%, 340px);
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+
+  .innovation-stack-stage {
+    height: min(76svh, 580px);
+    min-height: 440px;
+  }
+
+  .innovation-stack-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 44%) minmax(0, 56%);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .innovation-card-media {
+    order: -1;
+  }
+
+  .innovation-card-content {
+    justify-content: flex-start;
+    padding: 4px 6px 8px;
+  }
+
+  .innovation-card-category {
+    margin-bottom: 10px;
+  }
+
+  .innovation-card-heading {
+    font-size: clamp(1.4rem, 5.2vw, 1.9rem);
+    margin-bottom: 8px;
+  }
+
+  .innovation-card-desc {
+    font-size: 0.9rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .innovation-card-link {
+    margin-top: auto;
+  }
+}
