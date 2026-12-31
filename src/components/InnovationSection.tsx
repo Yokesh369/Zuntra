@@ -189,7 +189,7 @@ export function InnovationSection() {
               src={INNOVATION_INTRO_IMAGE.src}
               alt={INNOVATION_INTRO_IMAGE.alt}
               className="innovation-intro-img"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
           </motion.div>

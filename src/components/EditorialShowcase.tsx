@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { RECAP_SLIDES } from '../data/recapSlides';
+import highlight01 from '../assets/images/highlights/highlight-01.jpg';
+import highlight02 from '../assets/images/highlights/highlight-02.jpg';
+import highlight03 from '../assets/images/highlights/highlight-03.jpg';
+import highlight04 from '../assets/images/highlights/highlight-04.jpg';
 
 interface StoryChapter {
   number: string;
@@ -15,33 +18,33 @@ const STORY_CHAPTERS: StoryChapter[] = [
     number: '01',
     title: 'Imagination & Vision',
     description:
-      'Every project began with an ambitious question—turning abstract concepts into clear visual direction before a single pixel moved.',
-    image: RECAP_SLIDES[0].src, // image-01
-    alt: RECAP_SLIDES[0].alt,
+      'Every project began with an ambitious question - turning abstract concepts into clear visual direction before a single pixel moved.',
+    image: highlight01,
+    alt: 'Glowing wireframe sketch lines crystallizing into translucent glass architectural forms in a twilight studio',
   },
   {
     number: '02',
     title: 'Momentum in Motion',
     description:
-      'A year defined by steady creative velocity—refining rhythm, light, and interaction until every transition felt effortless.',
-    image: RECAP_SLIDES[3].src, // image-04
-    alt: RECAP_SLIDES[3].alt,
+      'A year defined by steady creative velocity - refining rhythm, light, and interaction until every transition felt effortless.',
+    image: highlight02,
+    alt: 'Sleek frosted-glass kinetic ribbons illuminated with violet, cyan, and magenta light in smooth motion',
   },
   {
     number: '03',
     title: 'Ideas Made Real',
     description:
       'Complex thoughts distilled into tactile detail, where disciplined craft and quiet precision carried every story forward.',
-    image: RECAP_SLIDES[5].src, // image-06
-    alt: RECAP_SLIDES[5].alt,
+    image: highlight03,
+    alt: 'Interlocking frosted glass, matte obsidian, and brushed titanium geometric modules with subtle edge-lit micro-circuits',
   },
   {
     number: '04',
     title: 'Into What Comes Next',
     description:
-      'With every milestone behind us, 2026 leaves a lasting foundation—opening space for bolder stories yet to be built.',
-    image: RECAP_SLIDES[11].src, // image-12
-    alt: RECAP_SLIDES[11].alt,
+      'With every milestone behind us, 2026 leaves a lasting foundation - opening space for bolder stories yet to be built.',
+    image: highlight04,
+    alt: 'Monumental minimalist archway over mirror water opening toward a luminous violet and electric-blue dawn horizon',
   },
 ];
 
@@ -125,21 +128,33 @@ export function EditorialShowcase() {
   const introRef = useRef<HTMLElement | null>(null);
   const storyContainerRef = useRef<HTMLElement | null>(null);
   const autoSnapLockRef = useRef<'none' | 'intro' | 'story'>('none');
-  const snappedChapterRef = useRef(-1);
-  const upSnapIntroRef = useRef(false);
   const lastScrollYRef = useRef(0);
+  const lastSnapAtRef = useRef(0);
 
-  // Automatically glide the white intro card to top (1) first, then each chapter image (01-04) on further scroll,
-  // and continuously sync activeIndex to the image in frame (including when scrolling back up)
+  // Pre-decode all 4 chapter images on mount so switching chapters never stutters on lazy decode
+  useEffect(() => {
+    STORY_CHAPTERS.forEach((ch) => {
+      const img = new Image();
+      img.src = ch.image;
+      img.decoding = 'async';
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+  }, []);
+
+  // Sync activeIndex cleanly to the chapter in view without fighting manual slow scrolling
   useEffect(() => {
     lastScrollYRef.current = window.scrollY;
+    let rafId = 0;
 
     const syncActiveChapter = () => {
       const vh = window.innerHeight;
       const storyEl = storyContainerRef.current;
       if (storyEl) {
         const sr = storyEl.getBoundingClientRect();
-        setStoryInView(sr.top < vh * 0.9 && sr.bottom > vh * 0.15);
+        const inViewNow = sr.top < vh * 0.9 && sr.bottom > vh * 0.15;
+        setStoryInView((prev) => (prev === inViewNow ? prev : inViewNow));
       }
 
       const targetTop = 88;
@@ -156,16 +171,21 @@ export function EditorialShowcase() {
         }
       });
 
-      setActiveIndex(closestIdx);
+      setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx));
       if (storyEl && storyEl.getBoundingClientRect().top < vh * 0.75) {
-        setRevealedCount((prev) => Math.max(prev, closestIdx + 1));
+        setRevealedCount((prev) => (prev >= closestIdx + 1 ? prev : closestIdx + 1));
       }
     };
 
     syncActiveChapter();
 
     const onScroll = () => {
-      syncActiveChapter();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          syncActiveChapter();
+        });
+      }
 
       const currentY = window.scrollY;
       const delta = currentY - lastScrollYRef.current;
@@ -174,98 +194,52 @@ export function EditorialShowcase() {
       const introEl = introRef.current;
       const storyEl = storyContainerRef.current;
       const vh = window.innerHeight;
+      const now = performance.now();
 
-      // Auto-glide & reset locks cleanly when scrolling back up
       if (delta < -2) {
-        for (let i = sectionRefs.current.length - 1; i >= 0; i -= 1) {
-          const ch = sectionRefs.current[i];
-          if (!ch) continue;
-          const r = ch.getBoundingClientRect();
-          if (r.top > vh * 0.9) {
-            snappedChapterRef.current = Math.min(snappedChapterRef.current, i - 1);
-          } else if (i < snappedChapterRef.current && r.top < 64 && r.top > -vh * 0.72) {
-            snappedChapterRef.current = i;
-            window.scrollTo({ top: currentY + r.top - 88, behavior: 'smooth' });
-            return;
-          }
-        }
         if (storyEl && storyEl.getBoundingClientRect().top > vh * 0.9) {
           autoSnapLockRef.current = 'intro';
-          snappedChapterRef.current = -1;
-        } else if (
-          introEl &&
-          storyEl &&
-          !upSnapIntroRef.current &&
-          storyEl.getBoundingClientRect().top > vh * 0.12 &&
-          storyEl.getBoundingClientRect().top < vh * 0.88
-        ) {
-          upSnapIntroRef.current = true;
-          autoSnapLockRef.current = 'intro';
-          snappedChapterRef.current = -1;
-          window.scrollTo({ top: Math.max(0, currentY + introEl.getBoundingClientRect().top), behavior: 'smooth' });
-          return;
         }
         if (introEl && introEl.getBoundingClientRect().top > vh * 0.9) {
           autoSnapLockRef.current = 'none';
-          upSnapIntroRef.current = false;
         }
         return;
       }
 
-      if (delta <= 2) return;
-      upSnapIntroRef.current = false;
+      if (delta <= 2 || now - lastSnapAtRef.current < 500) return;
 
-      // 1) White intro card enters -> automatically slide it all the way to position 1
+      // Glide cleanly from Hero -> Intro, and from Intro -> Story start
       if (introEl && autoSnapLockRef.current === 'none') {
         const r = introEl.getBoundingClientRect();
-        if (r.top > 24 && r.top < vh * 0.88) {
+        if (r.top > 24 && r.top < vh * 0.92) {
           autoSnapLockRef.current = 'intro';
+          lastSnapAtRef.current = now;
           window.scrollTo({ top: currentY + r.top, behavior: 'smooth' });
           return;
         }
       }
 
-      // 2) Chapters 01-04 -> automatically glide each image up to the reach point (88px under ZUNTRA)
-      for (let i = 0; i < sectionRefs.current.length; i += 1) {
-        if (i <= snappedChapterRef.current) continue;
-        const ch = sectionRefs.current[i];
-        if (!ch) continue;
-        const r = ch.getBoundingClientRect();
-        if (r.top > 104 && r.top < vh * 0.88) {
+      if (storyEl && autoSnapLockRef.current === 'intro') {
+        const r = storyEl.getBoundingClientRect();
+        if (r.top > 24 && r.top < vh * 0.92) {
           autoSnapLockRef.current = 'story';
-          snappedChapterRef.current = i;
-          window.scrollTo({ top: currentY + r.top - 88, behavior: 'smooth' });
-          break;
+          lastSnapAtRef.current = now;
+          window.scrollTo({ top: currentY + r.top, behavior: 'smooth' });
         }
       }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  // Track which of the 4 image chapters is centered in the viewport and reveal rows sequentially
+  // Reveal right-hand rail rows sequentially as chapters enter view (activeIndex is driven solely by syncActiveChapter)
   useEffect(() => {
     const items = sectionRefs.current.filter((el): el is HTMLElement => el !== null);
     if (items.length === 0) return;
-
-    const activeObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset.chapterIndex);
-            if (!Number.isNaN(idx)) {
-              setActiveIndex(idx);
-              setRevealedCount((prev) => Math.max(prev, idx + 1));
-            }
-          }
-        }
-      },
-      {
-        rootMargin: '-38% 0px -38% 0px',
-        threshold: 0,
-      }
-    );
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -285,12 +259,10 @@ export function EditorialShowcase() {
     );
 
     items.forEach((el) => {
-      activeObserver.observe(el);
       revealObserver.observe(el);
     });
 
     return () => {
-      activeObserver.disconnect();
       revealObserver.disconnect();
     };
   }, []);
@@ -359,7 +331,7 @@ export function EditorialShowcase() {
                     src={chapter.image}
                     alt={chapter.alt}
                     className="editorial-image"
-                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    loading="eager"
                     decoding="async"
                   />
                 </motion.div>

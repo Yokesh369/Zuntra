@@ -1,14 +1,15 @@
-import workspaceImg from '../assets/images/workspace.jpg';
-import collaborationImg from '../assets/images/collaboration.jpg';
-import productDevImg from '../assets/images/product-development.jpg';
-import creativeWorkspaceImg from '../assets/images/creative-workspace.jpg';
-import behindTheScenesImg from '../assets/images/behind-the-scenes.jpg';
-import competitionsImg from '../assets/images/competitions.jpg';
-import designChallengesImg from '../assets/images/design-challenges.jpg';
-import workshopsImg from '../assets/images/workshops.jpg';
-import teamActivitiesImg from '../assets/images/team-activities.jpg';
-import communityEventsImg from '../assets/images/community-events.jpg';
-import celebrationsImg from '../assets/images/celebrations.jpg';
+import workspaceImg from '../assets/images/diary/company-workspace.webp';
+import collaborationImg from '../assets/images/diary/team-collaboration.jpg';
+import productDevImg from '../assets/images/diary/innovation-in-action.jpg';
+import teamActivitiesImg from '../assets/images/diary/product-build.jpg';
+import creativeWorkspaceImg from '../assets/images/diary/creative-studio.jpg';
+import behindTheScenesImg from '../assets/images/diary/behind-the-scenes.jpg';
+import designPac3Img from '../assets/images/events/design-pac-3.jpg';
+import marketingNexus2Img from '../assets/images/events/marketing-nexus-2.jpg';
+import cognition26Img from '../assets/images/events/cognition-26.jpg';
+import leadingAiAgeImg from '../assets/images/events/leading-ai-age.jpg';
+import sheBuildsChennaiImg from '../assets/images/events/she-builds-chennai.jpg';
+import blazeATrail4Img from '../assets/images/events/blaze-a-trail-4.jpg';
 
 export interface BookSpreadItem {
   id: string;
@@ -100,7 +101,7 @@ export const STUDIO_SPREADS: BookSpreadItem[] = [
     description:
       'A UI/UX design competition that brought creative minds together to explore ideas, challenge conventions and showcase their design thinking.',
     supporting: 'Events & Community · 2026',
-    image: designChallengesImg,
+    image: designPac3Img,
     imageAlt: 'Designers working through concepts during Design Pac 3.0',
   },
   {
@@ -111,7 +112,7 @@ export const STUDIO_SPREADS: BookSpreadItem[] = [
     description:
       'An industry-focused gathering bringing students and professionals together for conversations on marketing, creativity and the evolving role of AI.',
     supporting: 'Events & Community · 2026',
-    image: workshopsImg,
+    image: marketingNexus2Img,
     imageAlt: 'Marketing Nexus 2.0 industry session and discussion',
   },
   {
@@ -122,7 +123,7 @@ export const STUDIO_SPREADS: BookSpreadItem[] = [
     description:
       'A hackathon encouraging participants to turn innovative ideas into practical solutions through technology, creativity and collaboration.',
     supporting: 'Hackathon · Events & Community · 2026',
-    image: competitionsImg,
+    image: cognition26Img,
     imageAlt: 'Teams collaborating during Cognition 26 Hackathon',
   },
   {
@@ -133,7 +134,7 @@ export const STUDIO_SPREADS: BookSpreadItem[] = [
     description:
       "A two-day learning experience exploring artificial intelligence, emerging technologies and the possibilities shaping tomorrow's leaders.",
     supporting: 'Events & Community · 2026',
-    image: communityEventsImg,
+    image: leadingAiAgeImg,
     imageAlt: 'Leading in the AI Age 2026 community learning gathering',
   },
   {
@@ -144,7 +145,7 @@ export const STUDIO_SPREADS: BookSpreadItem[] = [
     description:
       'A collaborative technology initiative bringing participants together to code, innovate, solve challenges and showcase their capabilities.',
     supporting: 'Hack Code & Challenge 3.0 · 2026',
-    image: celebrationsImg,
+    image: sheBuildsChennaiImg,
     imageAlt: 'She Builds Chennai × CCCL Hack Code & Challenge 3.0 celebration',
   },
   {
@@ -155,7 +156,7 @@ export const STUDIO_SPREADS: BookSpreadItem[] = [
     description:
       'A platform for emerging innovators to demonstrate creativity, technical skills and problem-solving through collaborative challenges.',
     supporting: 'Events & Community · 2026',
-    image: competitionsImg,
+    image: blazeATrail4Img,
     imageAlt: 'Emerging innovators collaborating during Blaze a Trail 4.0',
   },
 ];

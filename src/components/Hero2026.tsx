@@ -7,7 +7,11 @@ import RibbonCanvas3D from './RibbonCanvas3D';
 
 type Stage = 'intro' | 'year-intro' | 'ribbon-scene';
 
-export function Hero2026() {
+interface Hero2026Props {
+  onIntroComplete?: () => void;
+}
+
+export function Hero2026({ onIntroComplete }: Hero2026Props) {
   const [stage, setStage] = useState<Stage>('intro');
   const [logoDocked, setLogoDocked] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -37,8 +41,9 @@ export function Hero2026() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setLogoDocked(true);
       setStage('ribbon-scene');
+      onIntroComplete?.();
     }
-  }, []);
+  }, [onIntroComplete]);
 
   // Lock page scroll only during the 3s opening logo/2026 intro;
   // unlock as soon as the scroll-driven ribbon scene begins.
@@ -93,6 +98,7 @@ export function Hero2026() {
   const handleSkip = useCallback(() => {
     clearTimers();
     setLogoDocked(true);
+    onIntroComplete?.();
     if (stage !== 'ribbon-scene') {
       setStage('ribbon-scene');
       return;
@@ -116,22 +122,20 @@ export function Hero2026() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [stage, handleSkip]);
 
-  // Eagerly preload & decode all 12 images during intro so the ribbon never flashes blank
+  // Preload & decode the 12 ribbon images right after the logo popup finishes so the intro never stutters
   useEffect(() => {
+    if (stage === 'intro') return;
     const imgs: HTMLImageElement[] = [];
     for (const slide of RECAP_SLIDES) {
       const img = new Image();
       img.src = slide.src;
-      img.decoding = 'sync';
-      if (typeof img.decode === 'function') {
-        img.decode().catch(() => {});
-      }
+      img.decoding = 'async';
       imgs.push(img);
     }
     return () => {
       imgs.length = 0;
     };
-  }, []);
+  }, [stage]);
 
   // Timeline 00:00–00:03:
   //   0.00–1.85s: 3D ZUNTRA logo + wordmark intro docks into top-left
@@ -140,13 +144,14 @@ export function Hero2026() {
   const handleIntroComplete = useCallback(() => {
     setLogoDocked(true);
     setStage('year-intro');
+    onIntroComplete?.();
 
     timersRef.current.push(
       window.setTimeout(() => {
         setStage('ribbon-scene');
       }, 1200)
     );
-  }, []);
+  }, [onIntroComplete]);
 
   useEffect(() => {
     const checkDarkHeader = () => {
@@ -214,7 +219,7 @@ export function Hero2026() {
 
       <section
         className="recap-shell"
-        aria-label="ZUNTRA — Wrap of 2026"
+        aria-label="ZUNTRA - Wrap of 2026"
       >
 
         {/* Act 1 (0.00–1.85s): Centered 3D ZUNTRA logo + wordmark docking into top-left */}

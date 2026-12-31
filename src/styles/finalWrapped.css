@@ -57,7 +57,7 @@
 }
 
 .fw-heading-strong {
-  font-weight: 800;
+  font-weight: inherit;
   color: #111111;
 }
 

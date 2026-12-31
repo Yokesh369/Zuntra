@@ -1,3 +1,11 @@
+import kumudapriyaImg from '../assets/images/team/kumudapriya.jpg';
+import praneethImg from '../assets/images/team/praneeth.jpg';
+import vigneshImg from '../assets/images/team/vignesh.jpg';
+import dhayaImg from '../assets/images/team/dhaya.jpg';
+import lokeshImg from '../assets/images/team/lokesh.jpg';
+import sirishaImg from '../assets/images/team/sirisha.jpg';
+import janarthvasanImg from '../assets/images/team/janarthvasan.jpg';
+
 export interface TeamMember {
   id: string;
   /** Display index (01 - 10) */
@@ -26,55 +34,55 @@ export const TEAM_MEMBERS: TeamMember[] = [
     number: '01',
     name: 'Vignesh S',
     designation: 'Software Developer',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Vignesh S',
+    photo: vigneshImg,
+    photoAlt: 'Vignesh S',
   },
   {
     id: 'member-02',
     number: '02',
     name: 'Dhayananthan SI',
     designation: 'Software Developer',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Dhayananthan SI',
+    photo: dhayaImg,
+    photoAlt: 'Dhayananthan SI',
   },
   {
     id: 'member-03',
     number: '03',
     name: 'Kumudapriya V',
     designation: 'Executive HR and Finance Manager',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Kumudapriya V',
+    photo: kumudapriyaImg,
+    photoAlt: 'Kumudapriya V',
   },
   {
     id: 'member-04',
     number: '04',
     name: 'Sirisha',
     designation: 'Executive Marketing Manager',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Sirisha',
+    photo: sirishaImg,
+    photoAlt: 'Sirisha',
   },
   {
     id: 'member-05',
     number: '05',
     name: 'Janarthvasan T',
     designation: 'AI Systems Architect & Developer',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Janarthvasan T',
+    photo: janarthvasanImg,
+    photoAlt: 'Janarthvasan T',
   },
   {
     id: 'member-06',
     number: '06',
     name: 'Praneeth',
     designation: 'Forward Deployed Engineer',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Praneeth',
+    photo: praneethImg,
+    photoAlt: 'Praneeth',
   },
   {
     id: 'member-07',
     number: '07',
     name: 'Lokesh S',
     designation: 'UI/UX Designer',
-    photo: undefined,
-    photoAlt: 'Portrait placeholder for Lokesh S',
+    photo: lokeshImg,
+    photoAlt: 'Lokesh S',
   },
 ];

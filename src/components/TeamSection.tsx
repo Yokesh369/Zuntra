@@ -11,16 +11,16 @@ interface ArcMetrics {
 }
 
 function getArcMetrics(viewportW: number): ArcMetrics {
-  if (viewportW >= 1400) return { rx: 660, ry: 520, cardW: 196 };
-  if (viewportW >= 1180) return { rx: 560, ry: 450, cardW: 176 };
-  if (viewportW >= 960) return { rx: 460, ry: 380, cardW: 156 };
-  return { rx: 360, ry: 300, cardW: 140 };
+  if (viewportW >= 1400) return { rx: 640, ry: 350, cardW: 190 };
+  if (viewportW >= 1180) return { rx: 540, ry: 300, cardW: 170 };
+  if (viewportW >= 960) return { rx: 450, ry: 260, cardW: 152 };
+  return { rx: 350, ry: 220, cardW: 136 };
 }
 
 interface ArcCardProps {
   member: TeamMember;
-  index: number;
-  activeIdx: number;
+  memberIdx: number;
+  offset: number;
   metrics: ArcMetrics;
   isHovered: boolean;
   onSelect: () => void;
@@ -52,18 +52,14 @@ function PortraitPlaceholder({ index, number }: { index: number; number: string 
 
 function SemicircleCard({
   member,
-  index,
-  activeIdx,
+  memberIdx,
+  offset,
   metrics,
   isHovered,
   onSelect,
   onHoverStart,
   onHoverEnd,
 }: ArcCardProps) {
-  let offset = index - activeIdx;
-  if (offset > MEMBER_COUNT / 2) offset -= MEMBER_COUNT;
-  if (offset < -MEMBER_COUNT / 2) offset += MEMBER_COUNT;
-
   const absOffset = Math.abs(offset);
   const isVisible = absOffset <= 2;
 
@@ -74,8 +70,8 @@ function SemicircleCard({
   const targetY = (1 - Math.cos(angleRad)) * metrics.ry;
   const targetRotate = clampedOffset * 18;
   const targetScale =
-    absOffset === 0 ? 1.06 : absOffset === 1 ? 0.94 : absOffset === 2 ? 0.84 : 0.72;
-  const targetOpacity = !isVisible ? 0 : absOffset === 2 ? 0.9 : 1;
+    absOffset === 0 ? 1.04 : absOffset === 1 ? 0.94 : absOffset === 2 ? 0.84 : 0.72;
+  const targetOpacity = !isVisible ? 0 : 1;
   const zIndex = isHovered ? 50 : 20 - absOffset * 3;
 
   return (
@@ -87,18 +83,25 @@ function SemicircleCard({
         zIndex,
         pointerEvents: isVisible ? 'auto' : 'none',
       }}
-      initial={false}
+      initial={{
+        x: targetX,
+        y: targetY,
+        rotate: targetRotate,
+        scale: targetScale,
+        opacity: 0,
+      }}
       animate={{
         x: targetX,
-        y: targetY + (isHovered ? -14 : 0),
+        y: targetY + (isHovered ? -4 : 0),
         rotate: targetRotate,
-        scale: isHovered ? targetScale * 1.04 : targetScale,
+        scale: isHovered ? targetScale * 1.03 : targetScale,
         opacity: targetOpacity,
       }}
       transition={{
         type: 'spring',
-        stiffness: 240,
-        damping: 26,
+        stiffness: 320,
+        damping: 30,
+        mass: 0.8,
       }}
     >
       <article
@@ -113,12 +116,12 @@ function SemicircleCard({
               src={member.photo}
               alt={member.photoAlt}
               className="team-card-photo"
-              loading={isVisible ? 'eager' : 'lazy'}
+              loading="eager"
               decoding="async"
               draggable={false}
             />
           ) : (
-            <PortraitPlaceholder index={index} number={member.number} />
+            <PortraitPlaceholder index={memberIdx} number={member.number} />
           )}
         </div>
 
@@ -134,11 +137,14 @@ function SemicircleCard({
 export function TeamSection() {
   const headingRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [step, setStep] = useState(0);
+  const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
+  const [manualTick, setManualTick] = useState(0);
   const [metrics, setMetrics] = useState<ArcMetrics>(() =>
     getArcMetrics(typeof window !== 'undefined' ? window.innerWidth : 1440)
   );
+
+  const activeIdx = ((step % MEMBER_COUNT) + MEMBER_COUNT) % MEMBER_COUNT;
 
   const headingInView = useInView(headingRef, { once: true, amount: 0.25 });
   const sectionInView = useInView(sectionRef, { amount: 0.2 });
@@ -155,26 +161,33 @@ export function TeamSection() {
   useEffect(() => {
     if (sectionInView && !hasVisitedRef.current) {
       hasVisitedRef.current = true;
-      setActiveIdx(0);
+      setStep(0);
       setHasStartedLoop(true);
     }
   }, [sectionInView]);
 
-  // Continuous automatic semi-circle rotation (quick first step, pauses only when hovering a card)
+  // Continuous automatic semi-circle rotation (resets cleanly on manual click & pauses on hover)
   useEffect(() => {
-    if (!hasStartedLoop || hoveredIdx !== null) return;
+    if (!hasStartedLoop || hoveredSlot !== null) return;
     let intervalId = 0;
+    const kickDelay = manualTick > 0 ? 1800 : 550;
     const kickId = window.setTimeout(() => {
-      setActiveIdx((prev) => (prev + 1) % MEMBER_COUNT);
+      setStep((prev) => prev + 1);
       intervalId = window.setInterval(() => {
-        setActiveIdx((prev) => (prev + 1) % MEMBER_COUNT);
+        setStep((prev) => prev + 1);
       }, 1800);
-    }, 550);
+    }, kickDelay);
     return () => {
       window.clearTimeout(kickId);
       if (intervalId) window.clearInterval(intervalId);
     };
-  }, [hasStartedLoop, hoveredIdx]);
+  }, [hasStartedLoop, hoveredSlot, manualTick]);
+
+  const stepBy = (delta: number) => {
+    setHoveredSlot(null);
+    setStep((prev) => prev + delta);
+    setManualTick((t) => t + 1);
+  };
 
   return (
     <section
@@ -224,26 +237,37 @@ export function TeamSection() {
           <span className="team-arc-guide" aria-hidden="true" />
 
           <div className="team-arc-origin">
-            {TEAM_MEMBERS.map((member, index) => (
-              <SemicircleCard
-                key={member.id}
-                member={member}
-                index={index}
-                activeIdx={activeIdx}
-                metrics={metrics}
-                isHovered={hoveredIdx === index}
-                onSelect={() => setActiveIdx(index)}
-                onHoverStart={() => setHoveredIdx(index)}
-                onHoverEnd={() => setHoveredIdx((prev) => (prev === index ? null : prev))}
-              />
-            ))}
+            {[-3, -2, -1, 0, 1, 2, 3].map((rel) => {
+              const virtualSlot = step + rel;
+              const memberIdx = ((virtualSlot % MEMBER_COUNT) + MEMBER_COUNT) % MEMBER_COUNT;
+              const member = TEAM_MEMBERS[memberIdx];
+              return (
+                <SemicircleCard
+                  key={virtualSlot}
+                  member={member}
+                  memberIdx={memberIdx}
+                  offset={rel}
+                  metrics={metrics}
+                  isHovered={hoveredSlot === virtualSlot}
+                  onSelect={() => {
+                    if (rel !== 0) stepBy(rel);
+                  }}
+                  onHoverStart={() => setHoveredSlot(virtualSlot)}
+                  onHoverEnd={() =>
+                    setHoveredSlot((prev) => (prev === virtualSlot ? null : prev))
+                  }
+                />
+              );
+            })}
           </div>
+
+          <div className="team-arc-mist" aria-hidden="true" />
 
           <div className="team-wheel-controls">
             <button
               type="button"
               className="team-wheel-btn"
-              onClick={() => setActiveIdx((prev) => (prev - 1 + MEMBER_COUNT) % MEMBER_COUNT)}
+              onClick={() => stepBy(-1)}
               aria-label="Previous team member"
             >
               ←
@@ -254,7 +278,7 @@ export function TeamSection() {
             <button
               type="button"
               className="team-wheel-btn"
-              onClick={() => setActiveIdx((prev) => (prev + 1) % MEMBER_COUNT)}
+              onClick={() => stepBy(1)}
               aria-label="Next team member"
             >
               →

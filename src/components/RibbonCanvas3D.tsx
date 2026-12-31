@@ -328,7 +328,7 @@ export function RibbonCanvas3D({ active, progress }: RibbonCanvas3DProps) {
 
         const part1 = '2026';
         const gap1 = 38;
-        const dash = '—';
+        const dash = '-';
         const gap2 = 38;
         const part2 = 'The Year';
 
@@ -491,8 +491,12 @@ export function RibbonCanvas3D({ active, progress }: RibbonCanvas3DProps) {
     let sceneStartTime = 0;
     let smoothedT = targetProgressRef.current;
 
+    let isVisible = true;
     const animate = (now: number) => {
-      if (disposed) return;
+      if (disposed || !isVisible) {
+        rafId = 0;
+        return;
+      }
       if (sceneStartTime === 0) sceneStartTime = now;
 
       const targetT = Math.min(1, Math.max(0, targetProgressRef.current));
@@ -578,6 +582,17 @@ export function RibbonCanvas3D({ active, progress }: RibbonCanvas3DProps) {
     };
 
     rafId = requestAnimationFrame(animate);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible && !rafId && !disposed) {
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (disposed) return;
@@ -596,6 +611,7 @@ export function RibbonCanvas3D({ active, progress }: RibbonCanvas3DProps) {
 
     return () => {
       disposed = true;
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       [topText, bottomText, subText].forEach((item) => {

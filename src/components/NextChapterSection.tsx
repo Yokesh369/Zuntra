@@ -68,15 +68,20 @@ export function NextChapterSection() {
   const [is2027, setIs2027] = useState(false);
   const [maxTravel, setMaxTravel] = useState(-640);
 
-  // Scroll-triggered smooth 2026 -> 2027 transition + headline reveal (never freezes mid-roll)
-  const { scrollYProgress: introProgress } = useScroll({
-    target: introWrapRef,
-    offset: ['start start', 'end end'],
+  // Automatically play 2026 -> 2027 transition shortly after entering view so fast scrolls never skip it
+  const introInView = useInView(introWrapRef, { amount: 0.25 });
+
+  useMotionValueEvent(useScroll({ target: introWrapRef, offset: ['start end', 'end start'] }).scrollYProgress, 'change', (p) => {
+    if (p <= 0.05) setIs2027(false);
   });
 
-  useMotionValueEvent(introProgress, 'change', (p) => {
-    setIs2027(p >= 0.12);
-  });
+  useEffect(() => {
+    if (!introInView) return;
+    const timer = window.setTimeout(() => {
+      setIs2027(true);
+    }, 320);
+    return () => window.clearTimeout(timer);
+  }, [introInView]);
 
   // Measure timeline list height so Phase 05 (last card) stops cleanly in the middle of the viewport
   useEffect(() => {

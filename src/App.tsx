@@ -29,6 +29,7 @@ const AUTO_GLIDE_SELECTORS = [
 
 export function App() {
   const [heroReplayKey, setHeroReplayKey] = useState(0);
+  const [introFinished, setIntroFinished] = useState(false);
   const snappedDownRef = useRef<Set<string>>(new Set());
   const snappedUpRef = useRef<Set<string>>(new Set());
   const lastScrollYRef = useRef(0);
@@ -112,20 +113,25 @@ export function App() {
   const handleReplay = useCallback(() => {
     snappedDownRef.current.clear();
     snappedUpRef.current.clear();
+    setIntroFinished(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
     setHeroReplayKey((k) => k + 1);
   }, []);
 
   return (
     <main className="app-root">
-      <Hero2026 key={heroReplayKey} />
-      <EditorialShowcase />
-      <ProductsSection />
-      <InnovationSection />
-      <StudioCultureSection />
-      <TeamSection />
-      <NextChapterSection />
-      <FinalWrappedSection onReplay={handleReplay} />
+      <Hero2026 key={heroReplayKey} onIntroComplete={() => setIntroFinished(true)} />
+      {introFinished && (
+        <>
+          <EditorialShowcase />
+          <ProductsSection />
+          <InnovationSection />
+          <StudioCultureSection />
+          <TeamSection />
+          <NextChapterSection />
+          <FinalWrappedSection onReplay={handleReplay} />
+        </>
+      )}
     </main>
   );
 }

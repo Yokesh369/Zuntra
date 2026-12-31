@@ -1,15 +1,21 @@
-import image01 from '../assets/images/image-01.jpg';
-import image02 from '../assets/images/image-02.jpg';
-import image03 from '../assets/images/image-03.jpg';
-import image04 from '../assets/images/image-04.jpg';
-import image05 from '../assets/images/image-05.jpg';
-import image06 from '../assets/images/image-06.jpg';
-import image07 from '../assets/images/image-07.jpg';
-import image08 from '../assets/images/image-08.jpg';
-import image09 from '../assets/images/image-09.jpg';
-import image10 from '../assets/images/image-10.jpg';
-import image11 from '../assets/images/image-11.jpg';
-import image12 from '../assets/images/image-12.jpg';
+import image01 from '../assets/images/strip/strip-01.jpg';
+import image02 from '../assets/images/strip/strip-02.jpg';
+import image03 from '../assets/images/strip/priority-1.jpg';
+import image04 from '../assets/images/strip/priority-2.jpg';
+import image05 from '../assets/images/strip/strip-05.jpg';
+import image06 from '../assets/images/strip/strip-06.jpg';
+import image07 from '../assets/images/strip/strip-07.jpg';
+import image08 from '../assets/images/strip/strip-08.jpg';
+import image09 from '../assets/images/strip/strip-09.jpg';
+import image10 from '../assets/images/strip/strip-10.jpg';
+import image11 from '../assets/images/strip/strip-11.jpg';
+import image12 from '../assets/images/strip/strip-12.jpg';
+import image13 from '../assets/images/strip/strip-13.jpg';
+import image14 from '../assets/images/strip/strip-14.jpg';
+import image15 from '../assets/images/strip/strip-15.jpg';
+import image16 from '../assets/images/strip/strip-16.jpg';
+import image17 from '../assets/images/strip/strip-17.jpg';
+import image18 from '../assets/images/strip/strip-18.jpg';
 
 export type TransitionPreset =
   | 'perspective-left'
@@ -177,5 +183,77 @@ export const RECAP_SLIDES: RecapSlide[] = [
     preset: 'portal-bloom',
     kenBurnsScale: [1.02, 1.12],
     kenBurnsX: ['0%', '0%'],
+  },
+  {
+    id: 'image-13',
+    number: '13',
+    chapter: 'Chapter 13',
+    title: 'Community',
+    alt: 'Zuntra team members at DevFest 2026 Chennai',
+    src: image13,
+    glow: 'radial-gradient(circle, rgba(192, 66, 255, 0.72) 0%, rgba(109, 40, 217, 0.35) 55%, transparent 78%)',
+    preset: 'dolly-zoom',
+    kenBurnsScale: [1.02, 1.09],
+    kenBurnsX: ['-0.5%', '0.5%'],
+  },
+  {
+    id: 'image-14',
+    number: '14',
+    chapter: 'Chapter 14',
+    title: 'Recognition',
+    alt: 'Zuntra team receiving memento on stage',
+    src: image14,
+    glow: 'radial-gradient(circle, rgba(91, 231, 255, 0.56) 0%, rgba(124, 58, 237, 0.38) 55%, transparent 78%)',
+    preset: 'perspective-left',
+    kenBurnsScale: [1.08, 1.02],
+    kenBurnsX: ['0.6%', '-0.4%'],
+  },
+  {
+    id: 'image-15',
+    number: '15',
+    chapter: 'Chapter 15',
+    title: 'Milestones',
+    alt: 'Award and recognition moment at campus event',
+    src: image15,
+    glow: 'radial-gradient(circle, rgba(245, 158, 11, 0.44) 0%, rgba(139, 92, 246, 0.42) 56%, transparent 78%)',
+    preset: 'diagonal-glide',
+    kenBurnsScale: [1.03, 1.09],
+    kenBurnsX: ['-0.7%', '0.4%'],
+  },
+  {
+    id: 'image-16',
+    number: '16',
+    chapter: 'Chapter 16',
+    title: 'Togetherness',
+    alt: 'Zuntra team members smiling together outdoors',
+    src: image16,
+    glow: 'radial-gradient(circle, rgba(168, 85, 247, 0.72) 0%, rgba(56, 189, 248, 0.34) 55%, transparent 78%)',
+    preset: 'perspective-right',
+    kenBurnsScale: [1.02, 1.1],
+    kenBurnsX: ['0.5%', '-0.6%'],
+  },
+  {
+    id: 'image-17',
+    number: '17',
+    chapter: 'Chapter 17',
+    title: 'Outing',
+    alt: 'Zuntra team gathered on a scenic lakeside wooden deck',
+    src: image17,
+    glow: 'radial-gradient(circle, rgba(124, 58, 237, 0.74) 0%, rgba(192, 132, 252, 0.28) 58%, transparent 78%)',
+    preset: 'horizon-tilt',
+    kenBurnsScale: [1.07, 1.01],
+    kenBurnsX: ['-0.5%', '0.5%'],
+  },
+  {
+    id: 'image-18',
+    number: '18',
+    chapter: 'Chapter 18',
+    title: 'Memories',
+    alt: 'Zuntra team group portrait by the lake',
+    src: image18,
+    glow: 'radial-gradient(circle, rgba(232, 121, 249, 0.58) 0%, rgba(59, 130, 246, 0.38) 54%, transparent 78%)',
+    preset: 'portal-bloom',
+    kenBurnsScale: [1.02, 1.1],
+    kenBurnsX: ['0%', '0.5%'],
   },
 ];

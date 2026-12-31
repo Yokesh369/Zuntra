@@ -22,7 +22,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   align-items: start;
-  padding: clamp(72px, 10vh, 104px) clamp(20px, 4vw, 56px) clamp(28px, 4vh, 48px);
+  padding: clamp(56px, 7vh, 78px) clamp(20px, 4vw, 56px) clamp(20px, 3vh, 36px);
   background-color: #ffffff;
   overflow: clip;
 }
@@ -85,8 +85,24 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: clamp(32px, 6vh, 64px);
+  padding-top: clamp(28px, 4.2vh, 46px);
   perspective: 1400px;
+}
+
+.team-arc-mist {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.9) 5%,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0) 85%,
+    rgba(255, 255, 255, 0.9) 95%,
+    #ffffff 100%
+  );
 }
 
 /* Delicate ultra-subtle hairline hinting at the invisible semicircular arc */
@@ -194,14 +210,12 @@
   object-fit: cover;
   object-position: center top;
   display: block;
-  filter: grayscale(100%) contrast(1.04);
-  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), filter 320ms ease;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .team-card:hover .team-card-photo,
 .team-card.is-hovered .team-card-photo {
   transform: scale(1.06);
-  filter: grayscale(100%) contrast(1.12);
 }
 
 /* Monochrome Editorial Portrait Placeholders (5 subtle neutral tonal steps) */

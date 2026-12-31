@@ -278,53 +278,53 @@ function createLeftPageTexture(spread: BookSpreadItem, totalLabel: string): THRE
   const padX = 96;
   const padY = 82;
 
-  ctx.font = '600 18px "Inter", system-ui, sans-serif';
-  ctx.fillStyle = '#790DC2';
+  ctx.font = '700 22px "Inter", system-ui, sans-serif';
+  ctx.fillStyle = '#5B0AA6';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
   ctx.fillText(spread.category.split('').join(' '), padX, padY);
 
-  ctx.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
-  ctx.fillStyle = 'rgba(121, 13, 194, 0.56)';
+  ctx.font = 'italic 600 42px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = 'rgba(91, 10, 166, 0.85)';
   ctx.textAlign = 'right';
-  ctx.fillText(spread.number, w - padX, padY - 10);
+  ctx.fillText(spread.number, w - padX, padY - 12);
 
-  const ruleGrad = ctx.createLinearGradient(padX, 0, padX + 86, 0);
-  ruleGrad.addColorStop(0, '#790DC2');
-  ruleGrad.addColorStop(1, '#8B00D9');
+  const ruleGrad = ctx.createLinearGradient(padX, 0, padX + 96, 0);
+  ruleGrad.addColorStop(0, '#5B0AA6');
+  ruleGrad.addColorStop(1, '#790DC2');
   ctx.fillStyle = ruleGrad;
-  ctx.fillRect(padX, 240, 86, 4);
+  ctx.fillRect(padX, 224, 96, 4);
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
-  ctx.fillStyle = '#17152D';
-  ctx.font = '600 66px "Plus Jakarta Sans", "Inter", system-ui, sans-serif';
-  const afterHeadingY = wrapText(ctx, spread.heading, padX, 276, w - padX * 2 - 24, 74);
+  ctx.fillStyle = '#0D0C18';
+  ctx.font = '700 72px "Plus Jakarta Sans", "Inter", system-ui, sans-serif';
+  const afterHeadingY = wrapText(ctx, spread.heading, padX, 258, w - padX * 2 - 24, 80);
 
-  ctx.fillStyle = 'rgba(23, 21, 45, 0.74)';
-  ctx.font = '400 28px "Inter", system-ui, sans-serif';
+  ctx.fillStyle = '#1E1B2E';
+  ctx.font = '500 32px "Inter", system-ui, sans-serif';
   const afterDescY = wrapText(
     ctx,
     spread.description,
     padX,
-    afterHeadingY + 26,
-    w - padX * 2 - 34,
-    46
+    afterHeadingY + 24,
+    w - padX * 2 - 30,
+    50
   );
 
-  ctx.fillStyle = '#790DC2';
-  ctx.font = 'italic 500 31px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(spread.supporting, padX, Math.min(afterDescY + 30, h - 160));
+  ctx.fillStyle = '#5B0AA6';
+  ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(spread.supporting, padX, Math.min(afterDescY + 28, h - 160));
 
-  ctx.strokeStyle = 'rgba(121, 13, 194, 0.16)';
+  ctx.strokeStyle = 'rgba(91, 10, 166, 0.24)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(padX, h - 98);
   ctx.lineTo(w - padX, h - 98);
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(23, 21, 45, 0.44)';
-  ctx.font = '500 15px "Inter", system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(13, 12, 24, 0.72)';
+  ctx.font = '600 18px "Inter", system-ui, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('ZUNTRA  ·  2026 CHRONICLE', padX, h - 74);
   ctx.textAlign = 'right';
@@ -878,8 +878,12 @@ export function BookCanvas3D({ getTimeline, onSideClick }: BookCanvas3DProps) {
     let rafId = 0;
     let smoothedTimeline = getTimelineRef.current();
 
+    let isVisible = true;
     const animate = () => {
-      if (disposed) return;
+      if (disposed || !isVisible) {
+        rafId = 0;
+        return;
+      }
       const target = getTimelineRef.current();
       smoothedTimeline += (target - smoothedTimeline) * 0.16;
       if (Math.abs(target - smoothedTimeline) < 0.0005) {
@@ -961,8 +965,20 @@ export function BookCanvas3D({ getTimeline, onSideClick }: BookCanvas3DProps) {
 
     rafId = requestAnimationFrame(animate);
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible && !rafId && !disposed) {
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
+
     return () => {
       disposed = true;
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('click', handleClick);

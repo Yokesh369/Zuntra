@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import zuntraLogo from '../assets/supra-logo.png';
 
 interface SupraLogoIntroProps {
@@ -7,121 +6,75 @@ interface SupraLogoIntroProps {
   onComplete: () => void;
 }
 
+type IntroPhase = 'init' | 'icon' | 'reveal' | 'dock';
+
 export function SupraLogoIntro({ onComplete }: SupraLogoIntroProps) {
-  const [stage, setStage] = useState<'center' | 'dock'>('center');
+  const [phase, setPhase] = useState<IntroPhase>('init');
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    // Hold centered crisp lockup briefly, then dock smoothly into top-left corner
-    const dockTimer = window.setTimeout(() => {
-      setStage('dock');
-    }, 1250);
+    let cancelled = false;
+    let revealTimer = 0;
+    let dockTimer = 0;
+    let doneTimer = 0;
 
-    const doneTimer = window.setTimeout(() => {
-      onComplete();
-    }, 1900);
+    const startSequence = () => {
+      if (cancelled) return;
+      window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        setPhase('icon');
+        revealTimer = window.setTimeout(() => setPhase('reveal'), 620);
+        dockTimer = window.setTimeout(() => setPhase('dock'), 1580);
+        doneTimer = window.setTimeout(() => onComplete(), 2200);
+      });
+    };
+
+    const img = imgRef.current;
+    if (img && typeof img.decode === 'function') {
+      // Wait for logo bitmap decode (capped at 120ms) so the slide is 100% stutter-free
+      Promise.race([
+        img.decode().catch(() => {}),
+        new Promise((resolve) => window.setTimeout(resolve, 120)),
+      ]).then(startSequence);
+    } else {
+      startSequence();
+    }
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(revealTimer);
       window.clearTimeout(dockTimer);
       window.clearTimeout(doneTimer);
     };
   }, [onComplete]);
 
+  const iconVisible = phase !== 'init';
+  const isRevealed = phase === 'reveal' || phase === 'dock';
+  const isDocked = phase === 'dock';
+
   return (
-    <motion.div
-      className="intro-3d-shell"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.16 }}
-      aria-label="Zuntra 3D opening logo"
-    >
-      <motion.div
-        className="intro-brand-lockup"
-        initial={{
-          x: 0,
-          y: 0,
-          scale: 0.9,
-          rotateY: -14,
-          rotateX: 6,
-          opacity: 0,
-        }}
-        animate={
-          stage === 'dock'
-            ? {
-                x: 'calc(-50vw + 114px)',
-                y: 'calc(-50svh + 40px)',
-                scale: 0.28,
-                rotateY: 0,
-                rotateX: 0,
-                opacity: 0.0,
-              }
-            : {
-                x: 0,
-                y: 0,
-                scale: [0.9, 1.02, 1],
-                rotateY: [-14, 0, 0],
-                rotateX: [6, 0, 0],
-                opacity: [0, 1, 1],
-              }
-        }
-        transition={
-          stage === 'dock'
-            ? {
-                duration: 0.62,
-                ease: [0.65, 0, 0.25, 1],
-              }
-            : {
-                duration: 0.95,
-                times: [0, 0.6, 1],
-                ease: [0.22, 1, 0.36, 1],
-              }
-        }
-      >
-        <div className="intro-3d-stack">
+    <div className="intro-3d-shell" aria-label="Zuntra opening logo reveal">
+      <div className={`intro-brand-lockup${isDocked ? ' is-docked' : ''}`}>
+        <div
+          className={`intro-3d-stack intro-icon-layer${iconVisible ? ' is-visible' : ''}${isRevealed ? ' is-revealed' : ''}`}
+        >
           <img
+            ref={imgRef}
             src={zuntraLogo}
             alt="Zuntra logo"
             className="intro-3d-face"
             fetchPriority="high"
             decoding="sync"
           />
-
-          <div
-            className="intro-3d-sheen"
-            style={{
-              transform: 'translateZ(5px)',
-              WebkitMaskImage: `url(${zuntraLogo})`,
-              maskImage: `url(${zuntraLogo})`,
-            }}
-            aria-hidden="true"
-          >
-            <motion.div
-              className="intro-3d-sheen-beam"
-              initial={{ x: '-95%', opacity: 0 }}
-              animate={{ x: ['-95%', '95%'], opacity: [0, 0.9, 0] }}
-              transition={{
-                delay: 0.32,
-                duration: 1.18,
-                ease: [0.25, 0.1, 0.25, 1],
-              }}
-            />
-          </div>
         </div>
 
-        <motion.span
-          className="intro-wordmark"
-          initial={{ opacity: 0, x: -16, letterSpacing: '0.32em' }}
-          animate={{ opacity: 1, x: 0, letterSpacing: '0.20em' }}
-          transition={{
-            delay: 0.2,
-            duration: 1.0,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-        >
-          ZUNTRA
-        </motion.span>
-      </motion.div>
-    </motion.div>
+        <div className="intro-wordmark-mask">
+          <span className={`intro-wordmark${isRevealed ? ' is-revealed' : ''}`}>
+            ZUNTRA
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }
 

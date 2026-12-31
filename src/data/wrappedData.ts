@@ -3,9 +3,9 @@
  */
 export const WRAPPED_DATA = {
   headingPrefix: 'THE FUTURE IS OURS TO',
-  headingHighlight: 'BUILD.',
+  headingHighlight: 'BUILD',
   supportingText:
-    "A new year. New possibilities. Bigger ambitions. Wishing you a Happy New Year 2027 — With gratitude, Team ZUNTRA.",
+    'A new year. New possibilities. Bigger ambitions. Wishing you a Happy New Year 2027 - With gratitude, Team ZUNTRA.',
   buttons: {
     explore: "Explore What's Next",
     replay: 'Replay Wrapped',
@@ -14,7 +14,7 @@ export const WRAPPED_DATA = {
     shared: 'Shared ✓',
   },
   sharePayload: {
-    title: 'ZUNTRA — 2026 Wrapped',
+    title: 'ZUNTRA - 2026 Wrapped',
     text: 'Explore ZUNTRA 2026 Wrapped and see what comes next in 2027.',
   },
   footer: {
